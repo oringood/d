@@ -1,0 +1,93 @@
+<mujoco model="MELDOG">
+  <compiler angle="radian"/>
+
+  <option timestep="0.001"/>
+
+  <worldbody>
+    <geom name="floor" size="5 5 0.1" type="plane"/>
+    <light pos="0 0 3"/>
+    <body name="trunk_link" pos="0 0 0.4274">
+      <joint type="free"/>
+      <geom size="0.4 0.1 0.05" type="box" mass="8"/>
+      <body name="LFH_link" pos="0.15 0.175 0">
+        <joint name="LFT_joint" range="-0.7854 0.7854" axis="1 0 0"/>
+        <geom size="0.05 0.0985295" pos="0.087 0.04625 0" quat="0.707107 0.331918 -0.624364 0" type="capsule" mass="2.276"/>
+        <body name="LFUL_link" pos="0.174 0.0925 0">
+          <joint name="LFH_joint" range="-2.0944 2.0944" axis="0 -1 0"/>
+          <geom size="0.05 0.125" pos="0 0 -0.125" type="capsule" mass="0.474"/>
+          <body name="LFLL_link" pos="0 0 -0.25">
+            <joint name="LFK_joint" range="-2.7925 2.7925" axis="0 -1 0"/>
+            <geom size="0.04 0.125" pos="0 0 -0.125" type="capsule" mass="0.079"/>
+            <body name="LF_foot_link" pos="0 0 -0.25">
+              <geom name="LF_foot" size="0.035" pos="0 0 -0.03" friction="1.2 0.01 0.001" mass="0.037"/>
+              <site name="LF_foot_site" size="0.01" pos="0 0 -0.03"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RFH_link" pos="0.15 -0.175 0">
+        <joint name="RFT_joint" range="-0.7854 0.7854" axis="-1 0 0"/>
+        <geom size="0.05 0.0985295" pos="0.087 0.04625 0" quat="0.707107 0.331918 -0.624364 0" type="capsule" mass="2.276"/>
+        <body name="RFUL_link" pos="0.174 0.0925 0">
+          <joint name="RFH_joint" range="-2.0944 2.0944" axis="0 -1 0"/>
+          <geom size="0.05 0.125" pos="0 0 -0.125" type="capsule" mass="0.474"/>
+          <body name="RFLL_link" pos="0 0 -0.25">
+            <joint name="RFK_joint" range="-2.7925 2.7925" axis="0 -1 0"/>
+            <geom size="0.04 0.125" pos="0 0 -0.125" type="capsule" mass="0.079"/>
+            <body name="RF_foot_link" pos="0 0 -0.25">
+              <geom name="RF_foot" size="0.035" pos="0 0 -0.03" friction="1.2 0.01 0.001" mass="0.037"/>
+              <site name="RF_foot_site" size="0.01" pos="0 0 -0.03"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LRH_link" pos="-0.15 0.175 0">
+        <joint name="LRT_joint" range="-0.7854 0.7854" axis="1 0 0"/>
+        <geom size="0.05 0.0985295" pos="0.087 0.04625 0" quat="0.707107 0.331918 -0.624364 0" type="capsule" mass="2.276"/>
+        <body name="LRUL_link" pos="0.174 0.0925 0">
+          <joint name="LRH_joint" range="-2.0944 2.0944" axis="0 -1 0"/>
+          <geom size="0.05 0.125" pos="0 0 -0.125" type="capsule" mass="0.474"/>
+          <body name="LRLL_link" pos="0 0 -0.25">
+            <joint name="LRK_joint" range="-2.7925 2.7925" axis="0 -1 0"/>
+            <geom size="0.04 0.125" pos="0 0 -0.125" type="capsule" mass="0.079"/>
+            <body name="LR_foot_link" pos="0 0 -0.25">
+              <geom name="LR_foot" size="0.035" pos="0 0 -0.03" friction="1.2 0.01 0.001" mass="0.037"/>
+              <site name="LR_foot_site" size="0.01" pos="0 0 -0.03"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RRH_link" pos="-0.15 -0.175 0">
+        <joint name="RRT_joint" range="-0.7854 0.7854" axis="-1 0 0"/>
+        <geom size="0.05 0.0985295" pos="0.087 0.04625 0" quat="0.707107 0.331918 -0.624364 0" type="capsule" mass="2.276"/>
+        <body name="RRUL_link" pos="0.174 0.0925 0">
+          <joint name="RRH_joint" range="-2.0944 2.0944" axis="0 -1 0"/>
+          <geom size="0.05 0.125" pos="0 0 -0.125" type="capsule" mass="0.474"/>
+          <body name="RRLL_link" pos="0 0 -0.25">
+            <joint name="RRK_joint" range="-2.7925 2.7925" axis="0 -1 0"/>
+            <geom size="0.04 0.125" pos="0 0 -0.125" type="capsule" mass="0.079"/>
+            <body name="RR_foot_link" pos="0 0 -0.25">
+              <geom name="RR_foot" size="0.035" pos="0 0 -0.03" friction="1.2 0.01 0.001" mass="0.037"/>
+              <site name="RR_foot_site" size="0.01" pos="0 0 -0.03"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="LFT_joint_motor" joint="LFT_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="LFH_joint_motor" joint="LFH_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="LFK_joint_motor" joint="LFK_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="RFT_joint_motor" joint="RFT_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="RFH_joint_motor" joint="RFH_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="RFK_joint_motor" joint="RFK_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="LRT_joint_motor" joint="LRT_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="LRH_joint_motor" joint="LRH_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="LRK_joint_motor" joint="LRK_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="RRT_joint_motor" joint="RRT_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="RRH_joint_motor" joint="RRH_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="RRK_joint_motor" joint="RRK_joint" forcerange="-34.895 34.895" input="pos" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+  </actuator>
+</mujoco>
